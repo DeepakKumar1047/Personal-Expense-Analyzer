@@ -1,7 +1,6 @@
-Requirement:
 
-PYTHON
-NUMPY
-PANDAS
-MATPLOTLIB
-STREAMLIT
+streamlit
+numpy
+pandas
+matplotlib
+
