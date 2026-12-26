@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import os 
+from google import genai
 
 
 ## PAGE CONFIGURATION-----------------
@@ -34,7 +35,7 @@ df = pd.DataFrame(sample_data)
 ## SIDEBAR---------------------------
 
 st.sidebar.title("💰Expense analyser💰")
-page = st.sidebar.radio("Navigation 🧭", ['__Dashboard__', '__Transactions__', '__Category Analysis__', '__ABOUT PROJECT__', '__Feedback__'])
+page = st.sidebar.radio("Navigation 🧭", ['__Dashboard__', '__Transactions__', '__Category Analysis__','__AI Expense Assistant__', '__ABOUT PROJECT__', '__Feedback__'])
 st.sidebar.divider()
 
 st.sidebar.subheader('Upload your Data')
@@ -193,7 +194,57 @@ elif page == "__Category Analysis__":
 
     st.success(
         f"Your highest spending category is {highest_category}🤑."
+
     )
+
+elif page == "__AI Expense Assistant__":
+
+    st.header("✨ AI Expense Asssistant")
+
+    st.write(
+        "Ask Gemini to understand your spending patterns "
+        "and get personalized expense insights."
+    )
+
+    question = st.text_area(
+        "Ask your question",
+        placeholder="Example: Predict my expenses for next month."
+    )
+
+    consent = st.checkbox(
+        "I agree to share my expense data with Google's Gemini API "
+        "to generate this response."
+    )
+
+    if st.button("✨ Ask Gemini", type="primary"):
+
+        if not question.strip():
+            st.warning("Please enter a question.")
+
+        elif not consent:
+            st.warning("Please provide consent before sharing your data.")
+
+        else:
+
+            try:
+                client = genai.Client(
+                    api_key=st.secrets["GEMINI_API_KEY"]
+                )
+
+                
+
+                response = client.models.generate_content(
+                    model="gemini-helium",
+                    contents=question
+                )
+
+                st.subheader("🤖 Gemini's Analysis")
+                st.write(response.text)
+
+            except Exception as e:
+                st.error(f"Something went wrong: {e}")
+
+
 
 elif page == "__ABOUT PROJECT__":
 
